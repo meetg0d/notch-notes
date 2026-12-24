@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Puts Notch Notes in the Applications folder and opens it.
 import { execFileSync } from "node:child_process";
-import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, renameSync, rmSync } from "node:fs";
+import { accessSync, constants, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { homedir, release } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,11 +9,13 @@ import { fileURLToPath } from "node:url";
 const appName = "Notch Notes.app";
 const bundleId = "com.ozzy.notchnotes";
 const packagedApp = fileURLToPath(new URL(appName, import.meta.url));
+// The package has a longer name on GitHub Packages.
+const { name } = JSON.parse(readFileSync(new URL("package.json", import.meta.url), "utf8"));
 
-const usage = `Usage: npx notch-notes
+const usage = `Usage: npx ${name}
 
 Puts Notch Notes in your Applications folder and opens it.
-To update, run npx notch-notes@latest`;
+To update, run npx ${name}@latest`;
 
 function stop(message) {
   console.error(message);
