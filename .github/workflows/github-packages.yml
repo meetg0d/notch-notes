@@ -1,0 +1,43 @@
+name: GitHub Packages
+
+# Publishes the npm package to GitHub Packages with every release, or when started by hand.
+# In a pull request it only packs, to show that it still works.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/github-packages.yml
+      - build-npm.sh
+      - npm/**
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://npm.pkg.github.com
+
+      # The app isn't built again. It comes from the new release, or from the latest one.
+      - name: Download the disk image
+        run: gh release download ${TAG:+"$TAG"} --pattern Notch-Notes.dmg --dir dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+
+      - name: Pack
+        run: ./build-npm.sh github
+
+      - name: Publish
+        if: github.event_name != 'pull_request'
+        run: npm publish ./dist/meetg0d-notch-notes-*.tgz
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}

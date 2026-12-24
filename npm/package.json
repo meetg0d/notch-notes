@@ -1,0 +1,33 @@
+{
+  "name": "notch-notes",
+  "description": "Sticky notes that live in your MacBook's notch",
+  "keywords": [
+    "macos",
+    "macbook",
+    "notch",
+    "notes",
+    "sticky-notes"
+  ],
+  "homepage": "https://github.com/meetg0d/notch-notes#readme",
+  "bugs": "https://github.com/meetg0d/notch-notes/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meetg0d/notch-notes.git",
+    "directory": "npm"
+  },
+  "license": "MIT",
+  "author": "Ozzy",
+  "type": "module",
+  "bin": {
+    "notch-notes": "cli.js"
+  },
+  "files": [
+    "Notch Notes.app"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -46,6 +46,8 @@ cd notch-notes
 
 The disk image ends up in `dist/`, and an app you built yourself opens without the warning. To sign it with your own certificate, set `SIGN_IDENTITY` to the certificate's name.
 
+After that, `./build-npm.sh` packs the npm package with the app from that disk image.
+
 Run the tests with `swift test`. Notes will open and close on your screen for a few seconds.
 
 ## License
