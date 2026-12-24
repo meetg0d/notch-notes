@@ -8,6 +8,18 @@ Sticky notes that live in your MacBook's notch. Hover over it and they drop down
 
 You need a Mac with Apple silicon and macOS 14 or later.
 
+### With npx
+
+If you have [Node](https://nodejs.org) 18 or later, run this in Terminal:
+
+```sh
+npx notch-notes
+```
+
+It puts the app in your Applications folder and opens it. To update, run `npx notch-notes@latest`.
+
+### With the disk image
+
 1. Download [Notch-Notes.dmg](https://github.com/meetg0d/notch-notes/releases/latest/download/Notch-Notes.dmg) and open it.
 2. Drag Notch Notes onto Applications.
 3. Open it from Applications. macOS blocks it the first time, so close the message.
@@ -45,6 +57,8 @@ cd notch-notes
 ```
 
 The disk image ends up in `dist/`, and an app you built yourself opens without the warning. To sign it with your own certificate, set `SIGN_IDENTITY` to the certificate's name.
+
+After that, `./build-npm.sh` packs the npm package with the app from that disk image.
 
 Run the tests with `swift test`. Notes will open and close on your screen for a few seconds.
 
